@@ -172,13 +172,15 @@ flowchart LR
 ## 7.1. 설치
 
 ```bash
-git clone https://github.com/pitzsb1/Project-CV.git
-cd Project-CV
+git clone https://github.com/pitzsb1/drone-vehicle-tracking.git
+cd drone-vehicle-tracking
 python -m pip install -r requirements.txt
 python -m pip install trackeval==1.3.0 lap==0.5.14
 ```
 
-- 실행 전 현재 작업본에 있는 `notebooks/`, `src/`, `data/splits/`가 준비되어 있는지 확인한다. 최종 실험은 로컬 작업본 기준이며, 해당 파일과 가중치가 필요한 경우 로컬 작업본에서 준비한다. [Project-CV 저장소](https://github.com/pitzsb1/Project-CV)
+- 실행 전 현재 작업본에 있는 `notebooks/`, `src/`, `data/splits/`가 준비되어 있는지 확인한다. 최종 실험은 로컬 작업본 기준이며, 해당 파일과 가중치가 필요한 경우 로컬 작업본에서 준비한다. [drone-vehicle-tracking 저장소](https://github.com/pitzsb1/drone-vehicle-tracking)
+
+[README](../README.md)와 [재현 가이드](../docs/reproduction_guide.md)에서 디렉터리 구조와 실험 환경을 확인할 수 있다.
 
 ## 7.2. 데이터 준비
 
@@ -206,12 +208,12 @@ jupyter notebook notebooks/06_performance_evaluation.ipynb
 
 - 위 명령은 각 단계의 노트북을 연다. 프로젝트 루트에서 실행한 뒤, 각 노트북의 셀을 위에서부터 순서대로 실행한다. 최종 평가 노트북은 Apple Silicon MPS와 고정 가중치를 사용한다. 
 - 학습된 가중치 : 최종 모델은 `02_vehicle_detection.ipynb`를 실행해 생성하거나 기존 로컬 가중치를 사용한다. 
-- 사전학습 가중치 : [yolo11s.pt](/Users/pitzsb1/Project-CV/models/pretrained/yolo11s.pt)
+- 사전학습 가중치 : [사전학습 가중치 디렉터리](../models/pretrained/)의 로컬 파일 `yolo11s.pt`
 
 ## 7.4. 프로젝트 구조
 
 ```text
-Project-CV/
+drone-vehicle-tracking/
 ├── data/
 │   ├── uavdt/           # UAVDT 원본 영상, 주석, 평가 도구
 │   ├── splits/          # 시퀀스 단위 학습·검증·테스트 분할
@@ -220,6 +222,7 @@ Project-CV/
 ├── models/              # 사전학습 및 미세조정 가중치
 ├── notebooks/           # 00 데이터 확인부터 06 최종 평가까지
 ├── outputs/             # 단계별 지표, 그림, 영상
+├── reports/             # 제안서, 중간·최종·참고 보고서
 ├── src/                 # ByteTrack 연동 및 카메라 움직임 보정 코드
 ├── requirements.txt
 └── README.md
