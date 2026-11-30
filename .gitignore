@@ -1,0 +1,81 @@
+# macOS and Jupyter state
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.Rhistory
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Local Python environments, package targets, and notebook kernels
+.venv/
+venv/
+env/
+.conda/
+conda-meta/
+.local-deps/
+.direnv/
+.python-version
+kernels/
+
+# Local credentials and environment overrides
+.env
+.env.*
+!.env.example
+.envrc
+.netrc
+.pypirc
+.aws/
+.codex/
+credentials.json
+secrets.json
+secrets.yaml
+secrets.yml
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Raw UAVDT data, archives, and logs
+data/uavdt/
+
+# Generated datasets; keep the folder marker only
+data/processed/*
+!data/processed/yolo/
+data/processed/yolo/*
+!data/processed/yolo/.gitkeep
+
+# Downloaded or trained model weights
+models/pretrained/*
+!models/pretrained/.gitkeep
+models/trained/*
+!models/trained/.gitkeep
+*.pt
+*.pth
+*.onnx
+*.engine
+*.ckpt
+*.safetensors
+*.torchscript
+
+# Download archives and transient runs
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.log
+/runs/
+/.ultralytics/
+
+# Generated experiment artifacts; keep stage folder markers only
+outputs/**
+!outputs/**/
+!outputs/**/.gitkeep
+
+# Local duplicate of the reference report in reports/
+/docs/project-reference-report.md
