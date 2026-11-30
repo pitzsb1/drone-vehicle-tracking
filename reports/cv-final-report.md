@@ -38,19 +38,6 @@ UAVDT 검증 영상 M0402의 차량 궤적, 관측 밀집도, 가상 기준선 �
 
 - 파이프라인 : UAVDT의 프레임과 주석을 정리하고 YOLO11s로 차량을 검출한다. 검출 박스는 시퀀스와 차량 클래스별로 ByteTrack에 입력한다. 보정 실험에서는 인접 프레임의 배경 움직임을 추정해 추적 상태에 반영한다. 추적 ID별 박스 중심을 시간순으로 연결해 궤적을 만들고, 차량 점유율과 기준선 통과 건수를 계산한다.
 
-```mermaid
-flowchart LR
-    A["UAVDT 프레임과 주석"] --> B["시퀀스 분할과 YOLO 라벨 변환"]
-    B --> C["YOLO11s 차량 검출"]
-    C --> D["ByteTrack 기본 추적"]
-    C --> E["ByteTrack과 카메라 움직임 보정"]
-    D --> F["추적 지표 비교"]
-    E --> F
-    D --> G["궤적과 통행 흐름 분석"]
-    E --> G
-    C --> H["검출 성능 평가"]
-```
-
 <img width="1620" height="432" alt="image" src="https://github.com/user-attachments/assets/6ca06d2c-9dff-449d-a9be-994043eb7e1c" />
 
 ## 3.2. 모델 및 핵심 알고리즘
